@@ -1,5 +1,5 @@
 const { getAllServers } = require("./ptero");
-const mapping = require("./mapping");
+const { setMapping } = require("./mapping");
 
 async function buildMapping() {
   const servers = await getAllServers();
@@ -12,8 +12,12 @@ async function buildMapping() {
     }
   }
 
-  mapping.setMapping(map);
-  console.log(`✅ Mapping updated: ${mapping.size()} server`);
+  setMapping(map);
+  console.log(`🔄 Mapping updated (${Object.keys(map).length})`);
 }
 
-module.exports = { buildMapping };
+function startAutoSync() {
+  setInterval(buildMapping, 5 * 60 * 1000);
+}
+
+module.exports = { buildMapping, startAutoSync };

@@ -3,6 +3,10 @@ const axios = require("axios");
 const PTERO_URL = process.env.PTERO_URL;
 const API_KEY = process.env.PTERO_API_KEY;
 
+if (!PTERO_URL || !API_KEY) {
+  throw new Error("❌ PTERO_URL / PTERO_API_KEY belum kebaca");
+}
+
 const client = axios.create({
   baseURL: `${PTERO_URL}/api/application`,
   headers: {
